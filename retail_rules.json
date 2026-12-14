@@ -1,0 +1,723 @@
+{
+  "contentType": "application/vnd.gorules.decision",
+  "nodes": [
+    {
+      "id": "in",
+      "type": "inputNode",
+      "name": "Application",
+      "position": {
+        "x": 0,
+        "y": 100
+      }
+    },
+    {
+      "id": "limits",
+      "type": "expressionNode",
+      "name": "Limits",
+      "content": {
+        "passThrough": true,
+        "inputField": null,
+        "outputPath": null,
+        "executionMode": "single",
+        "expressions": [
+          {
+            "id": "limits-0",
+            "key": "limits.dsti_max",
+            "value": "50"
+          },
+          {
+            "id": "limits-1",
+            "key": "limits.dti_verified",
+            "value": "8"
+          },
+          {
+            "id": "limits-2",
+            "key": "limits.dti_unverified",
+            "value": "5"
+          },
+          {
+            "id": "limits-3",
+            "key": "limits.living_cost",
+            "value": "1000000"
+          },
+          {
+            "id": "limits-4",
+            "key": "limits.min_age",
+            "value": "18"
+          },
+          {
+            "id": "limits-5",
+            "key": "limits.max_age",
+            "value": "65"
+          }
+        ]
+      },
+      "position": {
+        "x": 260,
+        "y": 100
+      }
+    },
+    {
+      "id": "p_income",
+      "type": "decisionTableNode",
+      "name": "Average income",
+      "content": {
+        "hitPolicy": "first",
+        "passThrough": true,
+        "inputField": null,
+        "outputPath": null,
+        "executionMode": "single",
+        "inputs": [
+          {
+            "id": "i",
+            "name": "Average income",
+            "field": "avg_income"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "o",
+            "name": "points.income",
+            "field": "points.income"
+          }
+        ],
+        "rules": [
+          {
+            "_id": "p_income-0",
+            "i": ">= 10000000",
+            "o": "10"
+          },
+          {
+            "_id": "p_income-1",
+            "i": ">= 5000000",
+            "o": "7"
+          },
+          {
+            "_id": "p_income-2",
+            "i": ">= 3000000",
+            "o": "4"
+          },
+          {
+            "_id": "p_income-3",
+            "i": "",
+            "o": "1"
+          }
+        ]
+      },
+      "position": {
+        "x": 520,
+        "y": 100
+      }
+    },
+    {
+      "id": "p_stab",
+      "type": "decisionTableNode",
+      "name": "Income stability",
+      "content": {
+        "hitPolicy": "first",
+        "passThrough": true,
+        "inputField": null,
+        "outputPath": null,
+        "executionMode": "single",
+        "inputs": [
+          {
+            "id": "i",
+            "name": "Income stability",
+            "field": "stability"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "o",
+            "name": "points.stability",
+            "field": "points.stability"
+          }
+        ],
+        "rules": [
+          {
+            "_id": "p_stab-0",
+            "i": ">= 0.8",
+            "o": "10"
+          },
+          {
+            "_id": "p_stab-1",
+            "i": ">= 0.6",
+            "o": "6"
+          },
+          {
+            "_id": "p_stab-2",
+            "i": "",
+            "o": "2"
+          }
+        ]
+      },
+      "position": {
+        "x": 780,
+        "y": 100
+      }
+    },
+    {
+      "id": "p_dsti",
+      "type": "decisionTableNode",
+      "name": "Debt burden",
+      "content": {
+        "hitPolicy": "first",
+        "passThrough": true,
+        "inputField": null,
+        "outputPath": null,
+        "executionMode": "single",
+        "inputs": [
+          {
+            "id": "i",
+            "name": "Debt burden",
+            "field": "dsti"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "o",
+            "name": "points.debt_burden",
+            "field": "points.debt_burden"
+          }
+        ],
+        "rules": [
+          {
+            "_id": "p_dsti-0",
+            "i": "<= 30",
+            "o": "20"
+          },
+          {
+            "_id": "p_dsti-1",
+            "i": "<= 40",
+            "o": "14"
+          },
+          {
+            "_id": "p_dsti-2",
+            "i": "<= 50",
+            "o": "8"
+          },
+          {
+            "_id": "p_dsti-3",
+            "i": "",
+            "o": "0"
+          }
+        ]
+      },
+      "position": {
+        "x": 1040,
+        "y": 100
+      }
+    },
+    {
+      "id": "p_dpd30",
+      "type": "decisionTableNode",
+      "name": "DPD 30+",
+      "content": {
+        "hitPolicy": "first",
+        "passThrough": true,
+        "inputField": null,
+        "outputPath": null,
+        "executionMode": "single",
+        "inputs": [
+          {
+            "id": "i",
+            "name": "DPD 30+",
+            "field": "dpd30"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "o",
+            "name": "points.dpd30",
+            "field": "points.dpd30"
+          }
+        ],
+        "rules": [
+          {
+            "_id": "p_dpd30-0",
+            "i": "0",
+            "o": "25"
+          },
+          {
+            "_id": "p_dpd30-1",
+            "i": "1",
+            "o": "12"
+          },
+          {
+            "_id": "p_dpd30-2",
+            "i": "2",
+            "o": "5"
+          },
+          {
+            "_id": "p_dpd30-3",
+            "i": "",
+            "o": "0"
+          }
+        ]
+      },
+      "position": {
+        "x": 1300,
+        "y": 100
+      }
+    },
+    {
+      "id": "p_dpd60",
+      "type": "decisionTableNode",
+      "name": "DPD 60+",
+      "content": {
+        "hitPolicy": "first",
+        "passThrough": true,
+        "inputField": null,
+        "outputPath": null,
+        "executionMode": "single",
+        "inputs": [
+          {
+            "id": "i",
+            "name": "DPD 60+",
+            "field": "dpd60"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "o",
+            "name": "points.dpd60",
+            "field": "points.dpd60"
+          }
+        ],
+        "rules": [
+          {
+            "_id": "p_dpd60-0",
+            "i": "0",
+            "o": "10"
+          },
+          {
+            "_id": "p_dpd60-1",
+            "i": "",
+            "o": "0"
+          }
+        ]
+      },
+      "position": {
+        "x": 1560,
+        "y": 100
+      }
+    },
+    {
+      "id": "p_emp",
+      "type": "decisionTableNode",
+      "name": "Employment",
+      "content": {
+        "hitPolicy": "first",
+        "passThrough": true,
+        "inputField": null,
+        "outputPath": null,
+        "executionMode": "single",
+        "inputs": [
+          {
+            "id": "i",
+            "name": "Employment",
+            "field": "employment"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "o",
+            "name": "points.employment",
+            "field": "points.employment"
+          }
+        ],
+        "rules": [
+          {
+            "_id": "p_emp-0",
+            "i": "\"Government\"",
+            "o": "10"
+          },
+          {
+            "_id": "p_emp-1",
+            "i": "\"Private company\"",
+            "o": "8"
+          },
+          {
+            "_id": "p_emp-2",
+            "i": "\"Pensioner\"",
+            "o": "7"
+          },
+          {
+            "_id": "p_emp-3",
+            "i": "\"Self-employed\"",
+            "o": "5"
+          },
+          {
+            "_id": "p_emp-4",
+            "i": "",
+            "o": "0"
+          }
+        ]
+      },
+      "position": {
+        "x": 1820,
+        "y": 100
+      }
+    },
+    {
+      "id": "p_job",
+      "type": "decisionTableNode",
+      "name": "Months in job",
+      "content": {
+        "hitPolicy": "first",
+        "passThrough": true,
+        "inputField": null,
+        "outputPath": null,
+        "executionMode": "single",
+        "inputs": [
+          {
+            "id": "i",
+            "name": "Months in job",
+            "field": "job_months"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "o",
+            "name": "points.job_tenure",
+            "field": "points.job_tenure"
+          }
+        ],
+        "rules": [
+          {
+            "_id": "p_job-0",
+            "i": ">= 36",
+            "o": "5"
+          },
+          {
+            "_id": "p_job-1",
+            "i": ">= 12",
+            "o": "3"
+          },
+          {
+            "_id": "p_job-2",
+            "i": "",
+            "o": "1"
+          }
+        ]
+      },
+      "position": {
+        "x": 2080,
+        "y": 100
+      }
+    },
+    {
+      "id": "p_res",
+      "type": "decisionTableNode",
+      "name": "Income left per family member",
+      "content": {
+        "hitPolicy": "first",
+        "passThrough": true,
+        "inputField": null,
+        "outputPath": null,
+        "executionMode": "single",
+        "inputs": [
+          {
+            "id": "i",
+            "name": "Income left per family member",
+            "field": "residual_per_member"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "o",
+            "name": "points.family",
+            "field": "points.family"
+          }
+        ],
+        "rules": [
+          {
+            "_id": "p_res-0",
+            "i": ">= 2000000",
+            "o": "10"
+          },
+          {
+            "_id": "p_res-1",
+            "i": ">= 1000000",
+            "o": "5"
+          },
+          {
+            "_id": "p_res-2",
+            "i": "",
+            "o": "0"
+          }
+        ]
+      },
+      "position": {
+        "x": 2340,
+        "y": 100
+      }
+    },
+    {
+      "id": "total",
+      "type": "expressionNode",
+      "name": "Total score",
+      "content": {
+        "passThrough": true,
+        "inputField": null,
+        "outputPath": null,
+        "executionMode": "single",
+        "expressions": [
+          {
+            "id": "total-0",
+            "key": "score",
+            "value": "points.income + points.stability + points.debt_burden + points.dpd30 + points.dpd60 + points.employment + points.job_tenure + points.family"
+          }
+        ]
+      },
+      "position": {
+        "x": 2600,
+        "y": 100
+      }
+    },
+    {
+      "id": "stops",
+      "type": "decisionTableNode",
+      "name": "Stop factors",
+      "content": {
+        "hitPolicy": "collect",
+        "passThrough": true,
+        "inputField": null,
+        "outputPath": "stops",
+        "executionMode": "single",
+        "inputs": [
+          {
+            "id": "i",
+            "name": "Condition"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "o",
+            "name": "Reason",
+            "field": "reason"
+          }
+        ],
+        "rules": [
+          {
+            "_id": "stops-0",
+            "i": "self_restriction",
+            "o": "\"Client has a credit self-restriction\""
+          },
+          {
+            "_id": "stops-1",
+            "i": "age < limits.min_age or age > limits.max_age",
+            "o": "\"Age is outside the allowed range\""
+          },
+          {
+            "_id": "stops-2",
+            "i": "current_overdue",
+            "o": "\"Client has overdue debt now\""
+          },
+          {
+            "_id": "stops-3",
+            "i": "dpd90 > 0",
+            "o": "\"DPD 90+ in the last 12 months\""
+          },
+          {
+            "_id": "stops-4",
+            "i": "employment == \"Unemployed\"",
+            "o": "\"No employment or pension\""
+          },
+          {
+            "_id": "stops-5",
+            "i": "avg_income <= 0",
+            "o": "\"No income\""
+          },
+          {
+            "_id": "stops-6",
+            "i": "dsti > limits.dsti_max",
+            "o": "\"Debt burden is above the limit\""
+          },
+          {
+            "_id": "stops-7",
+            "i": "dti_applies and income_verified and dti > limits.dti_verified",
+            "o": "\"Debt-to-income is above the limit\""
+          },
+          {
+            "_id": "stops-8",
+            "i": "dti_applies and not income_verified and dti > limits.dti_unverified",
+            "o": "\"Debt-to-income is above the limit for unverified income\""
+          },
+          {
+            "_id": "stops-9",
+            "i": "residual_per_member < limits.living_cost",
+            "o": "\"Income left per family member is too low\""
+          }
+        ]
+      },
+      "position": {
+        "x": 2860,
+        "y": 100
+      }
+    },
+    {
+      "id": "reviews",
+      "type": "decisionTableNode",
+      "name": "Manual review",
+      "content": {
+        "hitPolicy": "collect",
+        "passThrough": true,
+        "inputField": null,
+        "outputPath": "reviews",
+        "executionMode": "single",
+        "inputs": [
+          {
+            "id": "i",
+            "name": "Condition"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "o",
+            "name": "Reason",
+            "field": "reason"
+          }
+        ],
+        "rules": [
+          {
+            "_id": "reviews-0",
+            "i": "dpd60 > 0",
+            "o": "\"DPD 60+ in the last 12 months\""
+          },
+          {
+            "_id": "reviews-1",
+            "i": "not income_verified",
+            "o": "\"Income is not verified\""
+          },
+          {
+            "_id": "reviews-2",
+            "i": "stability < 0.5",
+            "o": "\"A month with very low or no income\""
+          }
+        ]
+      },
+      "position": {
+        "x": 3120,
+        "y": 100
+      }
+    },
+    {
+      "id": "final",
+      "type": "expressionNode",
+      "name": "Decision",
+      "content": {
+        "passThrough": true,
+        "inputField": null,
+        "outputPath": null,
+        "executionMode": "single",
+        "expressions": [
+          {
+            "id": "final-0",
+            "key": "decision",
+            "value": "len(stops ?? []) > 0 ? \"REJECT\" : score < 55 ? \"REJECT\" : score >= 75 and len(reviews ?? []) == 0 ? \"APPROVE\" : \"MANUAL REVIEW\""
+          }
+        ]
+      },
+      "position": {
+        "x": 3380,
+        "y": 100
+      }
+    },
+    {
+      "id": "out",
+      "type": "outputNode",
+      "name": "Result",
+      "position": {
+        "x": 3640,
+        "y": 100
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "type": "edge",
+      "sourceId": "in",
+      "targetId": "limits"
+    },
+    {
+      "id": "e1",
+      "type": "edge",
+      "sourceId": "limits",
+      "targetId": "p_income"
+    },
+    {
+      "id": "e2",
+      "type": "edge",
+      "sourceId": "p_income",
+      "targetId": "p_stab"
+    },
+    {
+      "id": "e3",
+      "type": "edge",
+      "sourceId": "p_stab",
+      "targetId": "p_dsti"
+    },
+    {
+      "id": "e4",
+      "type": "edge",
+      "sourceId": "p_dsti",
+      "targetId": "p_dpd30"
+    },
+    {
+      "id": "e5",
+      "type": "edge",
+      "sourceId": "p_dpd30",
+      "targetId": "p_dpd60"
+    },
+    {
+      "id": "e6",
+      "type": "edge",
+      "sourceId": "p_dpd60",
+      "targetId": "p_emp"
+    },
+    {
+      "id": "e7",
+      "type": "edge",
+      "sourceId": "p_emp",
+      "targetId": "p_job"
+    },
+    {
+      "id": "e8",
+      "type": "edge",
+      "sourceId": "p_job",
+      "targetId": "p_res"
+    },
+    {
+      "id": "e9",
+      "type": "edge",
+      "sourceId": "p_res",
+      "targetId": "total"
+    },
+    {
+      "id": "e10",
+      "type": "edge",
+      "sourceId": "total",
+      "targetId": "stops"
+    },
+    {
+      "id": "e11",
+      "type": "edge",
+      "sourceId": "stops",
+      "targetId": "reviews"
+    },
+    {
+      "id": "e12",
+      "type": "edge",
+      "sourceId": "reviews",
+      "targetId": "final"
+    },
+    {
+      "id": "e13",
+      "type": "edge",
+      "sourceId": "final",
+      "targetId": "out"
+    }
+  ]
+}

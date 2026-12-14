@@ -298,4 +298,4 @@ recordings/
 *.dump
 
 # macOS
-.DS_Store
+.DS_Storepython -m streamlit run zen_web.py

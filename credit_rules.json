@@ -1,0 +1,80 @@
+{
+  "contentType": "application/vnd.gorules.decision",
+  "nodes": [
+    {
+      "id": "in",
+      "type": "inputNode",
+      "name": "Request",
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "table",
+      "type": "decisionTableNode",
+      "name": "Credit rules",
+      "position": {
+        "x": 300,
+        "y": 0
+      },
+      "content": {
+        "hitPolicy": "first",
+        "inputs": [
+          {
+            "id": "s",
+            "name": "Score",
+            "field": "score"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "d",
+            "name": "Decision",
+            "field": "decision"
+          }
+        ],
+        "rules": [
+          {
+            "_id": "r1",
+            "s": ">= 700",
+            "d": "\"APPROVE\""
+          },
+          {
+            "_id": "r2",
+            "s": ">= 600",
+            "d": "\"MANUAL REVIEW\""
+          },
+          {
+            "_id": "r3",
+            "s": "",
+            "d": "\"REJECT\""
+          }
+        ]
+      }
+    },
+    {
+      "id": "out",
+      "type": "outputNode",
+      "name": "Response",
+      "position": {
+        "x": 600,
+        "y": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "type": "edge",
+      "sourceId": "in",
+      "targetId": "table"
+    },
+    {
+      "id": "e2",
+      "type": "edge",
+      "sourceId": "table",
+      "targetId": "out"
+    }
+  ]
+}
